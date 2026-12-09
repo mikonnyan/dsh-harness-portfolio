@@ -1,0 +1,6 @@
+{
+  "name": "context-compact",
+  "displayName": "Context Compaction Handoff & Lossless Recall",
+  "description": "Post-checkpoint lossless handoff injection (PreInvocation) and read-only session archive recall MCP tool (context_recall).",
+  "version": "1.0.0"
+}

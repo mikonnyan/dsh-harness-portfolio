@@ -1,0 +1,35 @@
+{
+  "name": "@dsh-external/dsh-tool-gate",
+  "version": "0.1.0",
+  "description": "Hide rarely used tool groups from the model; unlock on demand via tool_unlock or /tools",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "engines": {
+    "dsh": ">=0.1.0-rc.0 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "cordis": ">=4.0.0-rc <5"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs test/*.test.js test/unit.mjs",
+    "gen:fixtures": "node test/fixtures/gen-map2-snapshot.mjs",
+    "check": "node --check lib/index.js && node --check lib/compact-schema.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

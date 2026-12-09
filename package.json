@@ -1,0 +1,33 @@
+{
+  "name": "dsh-harness-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade Agent Infrastructure & Harness Engineering Portfolio for DeepSeek Harness: Tool-Surface Governance, Heterogeneous Multi-Agent Orchestration, and Surgical Context Compaction.",
+  "author": "mikonnyan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikonnyan/dsh-harness-portfolio.git"
+  },
+  "homepage": "https://github.com/mikonnyan/dsh-harness-portfolio#readme",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test:tool-gate": "npm --prefix packages/dsh-tool-gate test",
+    "test:relay-dispatch": "npm --prefix packages/dsh-relay-dispatch test",
+    "test:context-compact": "npm --prefix packages/dsh-context-compact test",
+    "test:agy-context-compact": "npm --prefix packages/agy-context-compact-plugin test",
+    "test:eval-bench": "npm --prefix packages/dsh-eval-bench test",
+    "test": "npm run test:tool-gate && npm run test:relay-dispatch && npm run test:context-compact && npm run test:agy-context-compact && npm run test:eval-bench",
+    "check:privacy": "node scripts/privacy-scan.mjs",
+    "check": "npm run check:privacy && npm --prefix packages/dsh-tool-gate run check && npm --prefix packages/dsh-relay-dispatch run check && npm --prefix packages/dsh-context-compact run check && npm --prefix packages/agy-context-compact-plugin run check && npm --prefix packages/dsh-eval-bench run check",
+    "bench": "node packages/dsh-eval-bench/bin/bench.mjs",
+    "install:plugins": "node scripts/install.mjs",
+    "test:canary": "node scripts/test-canary.mjs",
+    "release:pack": "node scripts/pack-release.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

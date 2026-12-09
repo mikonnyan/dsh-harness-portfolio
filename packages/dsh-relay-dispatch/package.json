@@ -1,0 +1,32 @@
+{
+  "name": "@dsh-external/dsh-relay-dispatch",
+  "version": "0.0.1",
+  "description": "Harness relay 派发：后台托管等待，完成时通知并只回传精简结论",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "license": "BSD-3-Clause",
+  "scripts": {
+    "check": "node --check lib/index.js",
+    "test": "node test/unit.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "client": {
+      "inject": [],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

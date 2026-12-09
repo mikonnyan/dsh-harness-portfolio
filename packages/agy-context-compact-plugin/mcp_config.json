@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "compact": {
+      "command": "node",
+      "args": ["./scripts/mcp-server.mjs"],
+      "tools": {
+        "context_recall": {
+          "eager": true,
+          "background": "off"
+        },
+        "context_compact": {
+          "eager": true,
+          "background": "off"
+        }
+      }
+    }
+  }
+}

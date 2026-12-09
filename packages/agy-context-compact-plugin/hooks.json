@@ -1,0 +1,11 @@
+{
+  "context-compact-handoff": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/hook-pre-invocation.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

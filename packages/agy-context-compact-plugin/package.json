@@ -1,0 +1,29 @@
+{
+  "name": "@dsh-external/agy-context-compact-plugin",
+  "version": "1.0.0",
+  "description": "Stage 2 dual-track context compaction engine, PreInvocation handoff injector, and hybrid BM25+anchor lossless recall MCP server for Antigravity / DSH sessions",
+  "private": false,
+  "type": "module",
+  "author": "mikonnyan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikonnyan/dsh-harness-portfolio.git",
+    "directory": "packages/agy-context-compact-plugin"
+  },
+  "files": [
+    "plugin.json",
+    "hooks.json",
+    "mcp_config.json",
+    "rules",
+    "scripts",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check scripts/auto-summary-adapter.mjs && node --check scripts/dual-track-renderer.mjs && node --check scripts/handoff-builder.mjs && node --check scripts/hook-pre-invocation.mjs && node --check scripts/lexicon-index.mjs && node --check scripts/mcp-server.mjs && node --check scripts/runtime-common.mjs && node --check scripts/sidecar-enrich-worker.mjs && node --check scripts/vendor-tokenizer.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
